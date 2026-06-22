@@ -33,3 +33,4 @@ function startCalculator() {
     document.getElementById("calculatorSection").classList.remove("hidden");
   }
 }
+document.getElementById("startButton").addEventListener("click", startCalculator);
