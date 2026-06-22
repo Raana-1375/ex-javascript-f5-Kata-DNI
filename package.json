@@ -1,0 +1,24 @@
+{
+  "name": "ex-javascript-f5-kata-dni",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Raana-1375/ex-javascript-f5-Kata-DNI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Raana-1375/ex-javascript-f5-Kata-DNI/issues"
+  },
+  "homepage": "https://github.com/Raana-1375/ex-javascript-f5-Kata-DNI#readme",
+  "devDependencies": {
+    "jest": "^30.4.2"
+  }
+}
