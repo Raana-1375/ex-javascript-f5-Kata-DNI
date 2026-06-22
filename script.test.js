@@ -1,0 +1,1 @@
+const { calculateDniLetter, isValidInput } = require("./script");
