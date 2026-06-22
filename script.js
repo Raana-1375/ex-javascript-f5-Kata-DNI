@@ -34,3 +34,4 @@ function startCalculator() {
   }
 }
 document.getElementById("startButton").addEventListener("click", startCalculator);
+module.exports = { calculateDniLetter, isValidInput };
