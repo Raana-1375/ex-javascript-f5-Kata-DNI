@@ -46,6 +46,10 @@ npm test
 | Repeat process | Continuously prompts until the user cancels |
 | Cancellation | Gracefully terminates when the user clicks cancel |
 
+## Testing Screenshot
+
+![Testing Screenshot](assets/Testing.png)
+
 ## Deliverables
 
 - [Repository Link](<your-repo-url>)
