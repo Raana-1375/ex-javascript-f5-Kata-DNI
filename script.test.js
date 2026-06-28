@@ -42,28 +42,31 @@ describe("startCalculator", () => {
     global.alert = jest.fn();
   });
 
-  test("start button disappears when clicked", () => {
-    global.prompt.mockReturnValueOnce(null);
-    startCalculator();
-    const button = document.getElementById("startButton");
-    expect(button.style.display).toBe("none");
-  });
-  test("shows error alert for invalid input", () => {
+  test("start button disappears when clicked", async () => {
+  global.prompt.mockReturnValueOnce(null);
+  await startCalculator();
+  const button = document.getElementById("startButton");
+  expect(button.style.display).toBe("none");
+});
+
+test("shows error alert for invalid input", async () => {
   global.prompt.mockReturnValueOnce("abc").mockReturnValueOnce(null);
-  startCalculator();
+  await startCalculator();
   expect(global.alert).toHaveBeenCalledWith("El dato introducido es incorrecto");
 });
-test("stops when user cancels", () => {
+
+test("stops when user cancels", async () => {
   global.prompt.mockReturnValueOnce(null);
-  startCalculator();
+  await startCalculator();
   expect(global.prompt).toHaveBeenCalledTimes(1);
 });
-test("repeats process for multiple valid inputs", () => {
+
+test("repeats process for multiple valid inputs", async () => {
   global.prompt
     .mockReturnValueOnce("12345678")
     .mockReturnValueOnce("11111111")
     .mockReturnValueOnce(null);
-  startCalculator();
+  await startCalculator();
   expect(global.prompt).toHaveBeenCalledTimes(3);
 });
 });

@@ -10,29 +10,38 @@ function isValidInput(input) {
   const number = Number(input);
   return !isNaN(number) && Number.isInteger(number) && number >= 0 && number <= 99999999;
 }
-function startCalculator() {
+async function startCalculator() {
   const startButton = document.getElementById("startButton");
   startButton.style.display = "none";
 
   while (true) {
-    const input = prompt("Enter your DNI number (0 to 99999999):");
+    try {
+      await new Promise(resolve => setTimeout(resolve, 100));
 
-    if (input === null) {
+      const input = prompt("Enter your DNI number (0 to 99999999):");
+
+      if (input === null) {
+        break;
+      }
+
+      if (!isValidInput(input)) {
+        alert("El dato introducido es incorrecto");
+        continue;
+      }
+
+      const number = Number(input);
+      const letter = calculateDniLetter(number);
+      const resultMessage = document.getElementById("resultMessage");
+      resultMessage.textContent = "Your DNI letter is: " + letter;
+      document.getElementById("calculatorSection").classList.remove("hidden");
+
+    } catch (error) {
+      console.error("An error occurred:", error);
       break;
     }
-
-    if (!isValidInput(input)) {
-      alert("El dato introducido es incorrecto");
-      continue;
-    }
-
-    const number = Number(input);
-    const letter = calculateDniLetter(number);
-    const resultMessage = document.getElementById("resultMessage");
-    resultMessage.textContent = "Your DNI letter is: " + letter;
-    document.getElementById("calculatorSection").classList.remove("hidden");
   }
 }
+
 if (typeof document !== "undefined") {
   const startButton = document.getElementById("startButton");
   if (startButton) {
