@@ -29,3 +29,28 @@ describe("isValidInput", () => {
     expect(isValidInput("1.5")).toBe(false);
   });
 });
+
+describe("startCalculator", () => {
+  beforeEach(() => {
+    document.body.innerHTML = `
+      <button id="startButton">Start</button>
+      <div id="calculatorSection" class="hidden">
+        <p id="resultMessage"></p>
+      </div>
+    `;
+    global.prompt = jest.fn();
+    global.alert = jest.fn();
+  });
+
+  test("start button disappears when clicked", () => {
+    global.prompt.mockReturnValueOnce(null);
+    startCalculator();
+    const button = document.getElementById("startButton");
+    expect(button.style.display).toBe("none");
+  });
+  test("shows error alert for invalid input", () => {
+  global.prompt.mockReturnValueOnce("abc").mockReturnValueOnce(null);
+  startCalculator();
+  expect(global.alert).toHaveBeenCalledWith("El dato introducido es incorrecto");
+});
+});
