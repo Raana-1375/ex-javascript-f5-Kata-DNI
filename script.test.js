@@ -58,4 +58,12 @@ test("stops when user cancels", () => {
   startCalculator();
   expect(global.prompt).toHaveBeenCalledTimes(1);
 });
+test("repeats process for multiple valid inputs", () => {
+  global.prompt
+    .mockReturnValueOnce("12345678")
+    .mockReturnValueOnce("11111111")
+    .mockReturnValueOnce(null);
+  startCalculator();
+  expect(global.prompt).toHaveBeenCalledTimes(3);
+});
 });
