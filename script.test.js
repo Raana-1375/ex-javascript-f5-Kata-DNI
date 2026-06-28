@@ -53,4 +53,9 @@ describe("startCalculator", () => {
   startCalculator();
   expect(global.alert).toHaveBeenCalledWith("El dato introducido es incorrecto");
 });
+test("stops when user cancels", () => {
+  global.prompt.mockReturnValueOnce(null);
+  startCalculator();
+  expect(global.prompt).toHaveBeenCalledTimes(1);
+});
 });
