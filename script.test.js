@@ -1,4 +1,4 @@
-const { calculateDniLetter, isValidInput } = require("./script");
+const { calculateDniLetter, isValidInput, startCalculator } = require("./script");
 describe("calculateDniLetter", () => {
   test("returns correct letter for a valid number", () => {
     expect(calculateDniLetter(12345678)).toBe("Z");
