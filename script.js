@@ -34,7 +34,10 @@ function startCalculator() {
   }
 }
 if (typeof document !== "undefined") {
-  document.getElementById("startButton").addEventListener("click", startCalculator);
+  const startButton = document.getElementById("startButton");
+  if (startButton) {
+    startButton.addEventListener("click", startCalculator);
+  }
 }
 if (typeof module !== "undefined") {
   module.exports = { calculateDniLetter, isValidInput, startCalculator };
