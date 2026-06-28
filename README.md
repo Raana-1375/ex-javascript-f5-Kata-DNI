@@ -52,5 +52,5 @@ npm test
 
 ## Deliverables
 
-- [Repository Link](<your-repo-url>)
-- [GitHub Pages Link](<your-github-pages-url>)
+- [Repository Link](<https://github.com/Raana-1375/ex-javascript-f5-Kata-DNI>)
+- [GitHub Pages Link](<https://raana-1375.github.io/ex-javascript-f5-Kata-DNI/>)
